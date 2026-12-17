@@ -1,0 +1,512 @@
+<!-- CUL Toolkit v5 -->
+<link rel="stylesheet" href="https://toolkit.library.columbia.edu/v5/setup.css">
+
+<style>
+/* Overrides Springshare styling to match main library site */
+
+/* Fonts, colors, widths */
+
+html {
+  font-size: 16px;
+}
+
+body {
+  --bs-body-color: #212529;
+  --bs-body-color-rgb: 33, 37, 41;
+  --bs-font-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  font-family: var(--bs-body-font-family);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--bs-body-color);
+}
+
+/* Links */
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6,
+#s-lg-guide-header-info h1, .s-lib-header h1,
+.public-collapsible-box h2.accordion-header > button,
+h2.s-lib-box-title button {
+  font-family: var(--bs-body-font-family);
+  color: var(--bs-body-color);
+  font-weight: 500;
+}
+
+/* Headings */
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+h5 { font-size: 1rem; }
+h6 { font-size: .875rem; }
+
+/* Container widths */
+.container { max-width: 100%; }
+@media (min-width: 576px)  { .container { max-width: 540px; } }
+@media (min-width: 768px)  { .container { max-width: 720px; } }
+@media (min-width: 992px)  { .container { max-width: 960px; } }
+@media (min-width: 1200px) { .container { max-width: 1140px; } }
+.container {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+/* Containers nested in Springshare's #outer-wrapper: avoid double padding */
+#outer-wrapper .container:not(:is(#hero, #breadcrumb_bar, #fat-footer) .container) {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Link colors */
+.breadcrumb-item > a,
+#s-lib-footer-login-link a, #s-lib-footer-support-link a, #s-lg-page-prevnext .page-link,
+#s-lib-footer-login-link a:visited, #s-lib-footer-support-link a:visited, #s-lg-page-prevnext .page-link:visited {
+  color: var(--a-link-color);
+}
+#s-lib-footer-login-link a:visited:hover, #s-lib-footer-support-link a:visited:hover, #s-lg-page-prevnext .page-link:visited:hover,
+#s-lg-page-prevnext .page-link:hover {
+  color: var(--bs-link-hover-color);
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-light {
+  background-color: var(--bs-btn-bg);
+  border-color: var(--bs-btn-border-color);
+  color: var(--bs-btn-color);
+  font-size: var(--bs-btn-font-size);
+  font-weight: var(--bs-btn-font-weight);
+}
+.btn-primary:hover, .btn-secondary:hover, .btn-light:hover {
+  background-color: var(--bs-btn-hover-bg);
+  border-color: var(--bs-btn-hover-border-color);
+  color: var(--bs-btn-hover-color);
+}
+:not(.btn-check)+.btn:active.btn-primary:active,
+:not(.btn-check)+.btn:active.btn-secondary:active,
+:not(.btn-check)+.btn:active.btn-light:active {
+  background-color: var(--bs-btn-active-bg);
+  border-color: var(--bs-btn-active-border-color);
+  color: var(--bs-btn-active-color);
+}
+
+/* Page wrapper */
+
+/* Full-width hero, breadcrumbs and footer */
+#hero,
+#breadcrumb_bar,
+#fat-footer {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.cul-header #navbarCUL {
+  padding: 0;
+}
+
+/* Global menu */
+#global-menu .nav-link:link,
+#global-menu .nav-link:visited {
+  color: rgba(0, 0, 0, .55);
+}
+#global-menu .nav-link:hover {
+  color: rgba(0, 0, 0, .7);
+}
+
+.navbar {
+  margin-bottom: 0;
+}
+
+/* Main menu: reserve height while loading; drop toolkit bundle's link margins */
+#main-menu {
+  min-height: 40px;
+}
+#main-menu .nav-link {
+  margin: 0 !important;
+}
+/* Caret gap: main site has a space before the caret */
+#main-menu .dropdown-toggle::after {
+  margin-left: .53em;
+}
+
+/* Hide Springshare footer, back-to-top and breadcrumbs */
+#s-lib-footer-public,
+#s-lib-scroll-top,
+#s-lib-bc {
+  display: none !important;
+}
+
+/* Hero search */
+
+/* Jumbotron */
+#hero .jumbotron {
+  height: 80px;
+  padding: 2rem 1rem;
+  border-radius: 0;
+  background-color: #e9ecef;
+  background-image: url('https://toolkit.library.columbia.edu/v3/img/butler-library.jpg');
+  background-size: cover;
+  background-position: center 25%;
+}
+
+@media (min-width: 576px) {
+  #hero .jumbotron {
+    padding: 4rem 2rem;
+  }
+}
+
+#hero-search {
+  max-width: 740px;
+}
+
+#hero-search .twitter-typeahead {
+  width: 100%;
+  z-index: 999;
+}
+#hero-search .twitter-typeahead input.tt-input,
+#hero-search .twitter-typeahead input.tt-hint {
+  width: 100%;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+#hero-search .twitter-typeahead .tt-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  display: none;
+  width: 100%;
+  padding: 5px 0;
+  margin: 0;
+  font-size: 12px;
+  text-align: left;
+  background-color: #fff;
+  border: 0;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, .175);
+}
+#hero-search .twitter-typeahead .tt-suggestion {
+  font-size: 14px;
+  padding: 5px 5px 5px 2em;
+  margin: 2px 0;
+  cursor: pointer;
+  text-indent: -1em;
+  white-space: normal;
+}
+#hero-search .twitter-typeahead .tt-suggestion a {
+  word-break: break-all;
+}
+#hero-search .twitter-typeahead .tt-suggestion:hover,
+#hero-search .twitter-typeahead .tt-suggestion.tt-cursor {
+  background-color: var(--bs-primary);
+  color: #fafafa;
+}
+#hero-search .twitter-typeahead .tt-cursor a,
+#hero-search .twitter-typeahead .tt-suggestion:hover a {
+  color: #eee;
+}
+
+/* Breadcrumbs */
+#breadcrumb_bar .breadcrumb {
+  padding: .75rem 0;
+  font-size: .875rem;
+}
+#breadcrumb_bar .breadcrumb-item > a {
+  text-decoration: none;
+}
+#breadcrumb_bar .breadcrumb-item > a:hover {
+  text-decoration: underline;
+}
+
+/* Guide title */
+
+#s-lg-guide-header {
+  margin-top: 0;
+}
+#s-lg-guide-header-info > br {
+  display: none;
+}
+
+#s-lg-guide-header-info h1#s-lg-guide-name {
+  margin: 1.5rem 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+#s-lg-guide-name strong {
+  font-weight: inherit;
+}
+
+#s-lg-guide-description {
+  font-size: 1.1875rem;
+}
+
+/* Guide navigation */
+
+/* Side nav */
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li {
+  width: 100%;
+}
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > a,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > button,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > a:hover,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > button:hover {
+  padding: .4rem .75rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--a-link-color);
+  font-weight: 400;
+}
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > a:hover,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > button:hover {
+  background-color: var(--bs-tertiary-bg);
+  text-decoration: underline;
+}
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > .active > a,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > .active > button,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > .active > a:hover,
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills .nav-link.active {
+  border-left-color: var(--bs-primary);
+  background: none;
+  color: var(--bs-body-color);
+  font-weight: 600;
+  text-decoration: none;
+}
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-subtab-ul {
+  margin-left: 1rem;
+}
+
+/* Side nav: box links */
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-boxnav {
+  margin: 0 0 .25rem 1.5rem;
+  border-left: 1px solid var(--bs-border-color);
+}
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-boxnav .list-group-item {
+  padding: .2rem .75rem;
+  border: 0;
+  background: none;
+  font-size: .9rem;
+}
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-subtab-ul .active > a {
+  font-weight: 600;
+  color: var(--bs-body-color);
+}
+
+/* Tabs: guide tabs and tabbed boxes; active tab underlined */
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs {
+  gap: .25rem 0;
+  margin-left: -.75rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 0;
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li {
+  display: flex;
+  margin: 0 !important;
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a:hover,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > button,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > button:hover {
+  position: relative;
+  margin: 0;
+  padding: .5rem .75rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--a-link-color);
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: none;
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a::before {
+  content: "";
+  position: absolute;
+  left: .75rem;
+  right: .75rem;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background-color .2s;
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a:hover {
+  color: var(--bs-link-hover-color);
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a:hover::before {
+  background: currentColor;
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a.active,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a.active:hover,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > .active > a,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > .active > a:hover {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--a-link-color);
+  font-weight: 600;
+  cursor: default;
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a.active::before,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > .active > a::before {
+  background: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a::before {
+    transition: none;
+  }
+}
+/* Pages with subpages: link + caret toggle */
+body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link,
+body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link:hover {
+  float: none;
+  padding: .5rem .25rem .5rem .75rem;
+  font-weight: 400;
+}
+body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link.active,
+body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link.active:hover {
+  font-weight: 600;
+}
+body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link::before {
+  right: .25rem;
+}
+body #s-lg-guide-tabs .nav-tabs > li > .dropdown-toggle,
+body #s-lg-guide-tabs .nav-tabs > li > .dropdown-toggle:hover {
+  order: 1;
+  float: none;
+  padding: .5rem .5rem .5rem 0;
+  border: 0;
+  background: none;
+  color: var(--a-link-color);
+  font-weight: 400;
+}
+body #s-lg-guide-tabs .nav-tabs > li > .dropdown-toggle::before {
+  display: none;
+}
+#s-lg-tabs-container .dropdown-item.active {
+  background-color: var(--bs-primary);
+}
+/* No highlight while clicking a subpage; current page stays highlighted */
+#s-lg-tabs-container .dropdown-item:active:not(.active) {
+  color: var(--bs-dropdown-link-hover-color);
+  background-color: var(--bs-dropdown-link-hover-bg);
+}
+body #s-lg-guide-tabs .nav-tabs > .active > .s-lg-subtab-ul > .active > a {
+  background: none;
+  color: #fff;
+}
+/* Tabbed box panel */
+body .s-lib-jqtabs div.tab-content {
+  padding: 0;
+  border: 0;
+}
+
+/* Tab dropdown carets */
+span.caret {
+  border: 0;
+}
+
+/* Boxes */
+
+body .s-lib-box {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+
+body .s-lib-box .s-lib-box-title,
+body .s-lib-box-std .s-lib-box-title {
+  margin-bottom: .75rem;
+  padding: 0 0 .4rem;
+  border: 0;
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: 0;
+  background: none;
+  color: var(--bs-body-color);
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+body .s-lib-box .s-lib-box-title button {
+  padding-left: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+body .s-lib-box .s-lib-box-content {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Neutralize pasted inline styles in guide content */
+.s-lib-box-content [style*="font-family"] { font-family: inherit !important; }
+.s-lib-box-content [style*="font-size"]   { font-size: inherit !important; }
+.s-lib-box-content [style*="line-height"] { line-height: inherit !important; }
+.s-lib-box-content a[style*="color"]      { color: var(--a-link-color) !important; }
+
+/* Alerts added as inline spans: display as blocks so they don't overlap when wrapping */
+.s-lib-box-content span.alert {
+  display: block;
+}
+
+/* Side column box headings */
+:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lib-box .s-lib-box-title {
+  border-bottom: 0;
+  color: rgba(33, 37, 41, .5);
+  text-transform: uppercase;
+}
+
+/* Body text size */
+.s-lib-box-content span,
+.s-lib-box-content p,
+.s-lib-footer,
+.s-lg-small,
+.s-lib-small {
+  font-size: clamp(16px, 1rem, 100%) !important;
+}
+
+/* Librarian and library boxes */
+
+/* Library name */
+#divLocation h2.card-title {
+  font-size: 1.19rem;
+}
+
+.s-lib-profile-email a.label {
+  color: #fff;
+  font-size: 1rem;
+}
+
+/* Librarian: left-align */
+#divPerson div[style*="text-align"],
+#divPerson .text-center {
+  text-align: left !important;
+}
+
+/* Meet with me button */
+#divPerson a.btn {
+  padding: .25rem .75rem !important;
+  border: var(--bs-border-width) solid var(--bs-primary) !important;
+  border-radius: var(--bs-border-radius) !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--bs-primary) !important;
+  font-family: inherit !important;
+  font-size: .875rem !important;
+  text-shadow: none !important;
+}
+#divPerson a.btn:hover,
+#divPerson a.btn:focus {
+  background: var(--bs-primary) !important;
+  color: #fff !important;
+}
+</style>
