@@ -4,12 +4,10 @@
 <style>
 /* Overrides Springshare styling to match main library site */
 
-/* Fonts, colors, widths */
-
+/* Base */
 html {
   font-size: 16px;
 }
-
 body {
   --bs-body-color: #212529;
   --bs-body-color-rgb: 33, 37, 41;
@@ -22,13 +20,16 @@ body {
 }
 
 /* Links */
-a {
+a,
+.breadcrumb-item > a {
   text-decoration: none;
 }
-a:hover {
+a:hover,
+.breadcrumb-item > a:hover {
   text-decoration: underline;
 }
 
+/* Headings */
 h1, h2, h3, h4, h5, h6,
 #s-lg-guide-header-info h1, .s-lib-header h1,
 .public-collapsible-box h2.accordion-header > button,
@@ -37,8 +38,6 @@ h2.s-lib-box-title button {
   color: var(--bs-body-color);
   font-weight: 500;
 }
-
-/* Headings */
 h1 { font-size: 1.75rem; }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.25rem; }
@@ -46,24 +45,25 @@ h4 { font-size: 1.1rem; }
 h5 { font-size: 1rem; }
 h6 { font-size: .875rem; }
 
-/* Container widths */
-.container { max-width: 100%; }
+/* Containers */
+.container {
+  max-width: 100%;
+  padding-left: 15px;
+  padding-right: 15px;
+}
 @media (min-width: 576px)  { .container { max-width: 540px; } }
 @media (min-width: 768px)  { .container { max-width: 720px; } }
 @media (min-width: 992px)  { .container { max-width: 960px; } }
 @media (min-width: 1200px) { .container { max-width: 1140px; } }
-.container {
-  padding-left: 15px;
-  padding-right: 15px;
-}
-/* Containers nested in Springshare's #outer-wrapper: avoid double padding */
+
+/* Nested containers */
 #outer-wrapper .container:not(:is(#hero, #breadcrumb_bar, #fat-footer) .container) {
   max-width: none;
   padding-left: 0;
   padding-right: 0;
 }
 
-/* Link colors */
+/* Breadcrumb, footer and prev/next links */
 .breadcrumb-item > a,
 #s-lib-footer-login-link a, #s-lib-footer-support-link a, #s-lg-page-prevnext .page-link,
 #s-lib-footer-login-link a:visited, #s-lib-footer-support-link a:visited, #s-lg-page-prevnext .page-link:visited {
@@ -95,18 +95,20 @@ h6 { font-size: .875rem; }
   color: var(--bs-btn-active-color);
 }
 
-/* Page wrapper */
+/* Header */
+.cul-header #navbarCUL {
+  padding: 0;
+}
+.navbar {
+  margin-bottom: 0;
+}
 
-/* Full-width hero, breadcrumbs and footer */
+/* Hero, breadcrumbs, fat footer */
 #hero,
 #breadcrumb_bar,
 #fat-footer {
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-}
-
-.cul-header #navbarCUL {
-  padding: 0;
 }
 
 /* Global menu */
@@ -118,23 +120,18 @@ h6 { font-size: .875rem; }
   color: rgba(0, 0, 0, .7);
 }
 
-.navbar {
-  margin-bottom: 0;
-}
-
-/* Main menu: reserve height while loading; drop toolkit bundle's link margins */
+/* Main menu */
 #main-menu {
   min-height: 40px;
 }
 #main-menu .nav-link {
   margin: 0 !important;
 }
-/* Caret gap: main site has a space before the caret */
 #main-menu .dropdown-toggle::after {
   margin-left: .53em;
 }
 
-/* Hide Springshare footer, back-to-top and breadcrumbs */
+/* Springshare footer, back-to-top, breadcrumbs */
 #s-lib-footer-public,
 #s-lib-scroll-top,
 #s-lib-bc {
@@ -142,28 +139,23 @@ h6 { font-size: .875rem; }
 }
 
 /* Hero search */
-
-/* Jumbotron */
 #hero .jumbotron {
   height: 80px;
   padding: 2rem 1rem;
   border-radius: 0;
-  background-color: #e9ecef;
+  background-color: var(--bs-secondary-bg);
   background-image: url('https://toolkit.library.columbia.edu/v3/img/butler-library.jpg');
   background-size: cover;
   background-position: center 25%;
 }
-
 @media (min-width: 576px) {
   #hero .jumbotron {
     padding: 4rem 2rem;
   }
 }
-
 #hero-search {
   max-width: 740px;
 }
-
 #hero-search .twitter-typeahead {
   width: 100%;
   z-index: 999;
@@ -216,184 +208,191 @@ h6 { font-size: .875rem; }
   padding: .75rem 0;
   font-size: .875rem;
 }
-#breadcrumb_bar .breadcrumb-item > a {
-  text-decoration: none;
-}
-#breadcrumb_bar .breadcrumb-item > a:hover {
-  text-decoration: underline;
-}
 
-/* Guide title */
-
+/* Guide header */
 #s-lg-guide-header {
   margin-top: 0;
+  padding-bottom: 1.75rem;
+}
+#s-lg-tabs-container,
+#s-lg-side-nav-content {
+  padding-top: 0 !important;
 }
 #s-lg-guide-header-info > br {
   display: none;
 }
-
 #s-lg-guide-header-info h1#s-lg-guide-name {
-  margin: 1.5rem 0 1rem;
-  font-size: 1.5rem;
-  font-weight: 500;
+  margin: 1.5rem 0 .25rem;
+  font-size: calc(1.3rem + .6vw);
   line-height: 1.2;
-  text-transform: uppercase;
+}
+@media (min-width: 1200px) {
+  #s-lg-guide-header-info h1#s-lg-guide-name {
+    font-size: 1.75rem;
+  }
 }
 #s-lg-guide-name strong {
   font-weight: inherit;
 }
-
 #s-lg-guide-description {
-  font-size: 1.1875rem;
+  color: var(--bs-secondary-color);
+  font-size: .875rem;
 }
 
-/* Guide navigation */
-
-/* Side nav */
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li {
-  width: 100%;
+/* Guide nav and tabbed box tabs */
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) {
+  gap: .125rem;
 }
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > a,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > button,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > a:hover,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > button:hover {
-  padding: .4rem .75rem;
-  border: 0;
-  border-left: 3px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: var(--a-link-color);
-  font-weight: 400;
-}
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > a:hover,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > li > button:hover {
-  background-color: var(--bs-tertiary-bg);
-  text-decoration: underline;
-}
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > .active > a,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > .active > button,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills > .active > a:hover,
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .nav-pills .nav-link.active {
-  border-left-color: var(--bs-primary);
-  background: none;
-  color: var(--bs-body-color);
-  font-weight: 600;
-  text-decoration: none;
-}
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-subtab-ul {
-  margin-left: 1rem;
-}
-
-/* Side nav: box links */
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-boxnav {
-  margin: 0 0 .25rem 1.5rem;
-  border-left: 1px solid var(--bs-border-color);
-}
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-boxnav .list-group-item {
-  padding: .2rem .75rem;
-  border: 0;
-  background: none;
-  font-size: .9rem;
-}
-:is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lg-subtab-ul .active > a {
-  font-weight: 600;
-  color: var(--bs-body-color);
-}
-
-/* Tabs: guide tabs and tabbed boxes; active tab underlined */
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs {
-  gap: .25rem 0;
-  margin-left: -.75rem;
-  margin-bottom: 1.5rem;
-  border-bottom: 0;
-}
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li {
-  display: flex;
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > li {
   margin: 0 !important;
 }
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a:hover,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > button,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > button:hover {
-  position: relative;
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > li > :is(a, button),
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > li > :is(a, button):hover {
   margin: 0;
-  padding: .5rem .75rem;
+  padding: .375rem .75rem;
   border: 0;
-  border-radius: 0;
+  border-radius: var(--bs-border-radius-sm);
   background: none;
   color: var(--a-link-color);
   font-weight: 400;
   line-height: 1.5;
   text-decoration: none;
 }
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a::before {
-  content: "";
-  position: absolute;
-  left: .75rem;
-  right: .75rem;
-  bottom: 0;
-  height: 3px;
-  border-radius: 3px;
-  background: transparent;
-  transition: background-color .2s;
-}
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a:hover {
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > li > :is(a, button):hover {
+  background-color: var(--bs-tertiary-bg);
   color: var(--bs-link-hover-color);
 }
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a:hover::before {
-  background: currentColor;
-}
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a.active,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a.active:hover,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > .active > a,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > .active > a:hover {
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > li > :is(a, button).active,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > li > :is(a, button).active:hover,
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > .active > :is(a, button),
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) :is(.nav-pills, .nav-tabs) > .active > :is(a, button):hover {
   border: 0;
-  border-radius: 0;
-  background: none;
-  color: var(--a-link-color);
-  font-weight: 600;
+  border-radius: var(--bs-border-radius-sm);
+  background: var(--bs-primary);
+  color: #fff;
+  font-weight: 400;
   cursor: default;
 }
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a.active::before,
-body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > .active > a::before {
-  background: currentColor;
+
+/* Side nav */
+body #s-lg-guide-tabs .nav-pills:not(.s-lg-subtab-ul) {
+  margin-bottom: 2rem;
+  padding: .75rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: #fff;
 }
-@media (prefers-reduced-motion: reduce) {
-  body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li > a::before {
-    transition: none;
-  }
+body #s-lg-guide-tabs .nav-pills > li {
+  width: 100%;
 }
-/* Pages with subpages: link + caret toggle */
-body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link,
-body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link:hover {
-  float: none;
-  padding: .5rem .25rem .5rem .75rem;
-  font-weight: 400;
+
+/* Side nav: subpages */
+body #s-lg-guide-tabs .nav-pills .s-lg-subtab-ul {
+  margin: .125rem 0 0 1rem !important;
 }
-body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link.active,
-body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link.active:hover {
-  font-weight: 600;
-}
-body #s-lg-guide-tabs .nav-tabs > li > a.s-lg-tab-top-link::before {
-  right: .25rem;
-}
-body #s-lg-guide-tabs .nav-tabs > li > .dropdown-toggle,
-body #s-lg-guide-tabs .nav-tabs > li > .dropdown-toggle:hover {
-  order: 1;
-  float: none;
-  padding: .5rem .5rem .5rem 0;
-  border: 0;
+body #s-lg-guide-tabs .nav-pills .s-lg-subtab-ul:is(.nav-pills, .dropdown-menu) > li {
+  margin: 0 !important;
+  padding: 0;
   background: none;
-  color: var(--a-link-color);
-  font-weight: 400;
 }
-body #s-lg-guide-tabs .nav-tabs > li > .dropdown-toggle::before {
+body #s-lg-guide-tabs .nav-pills > .dropdown {
+  flex-wrap: wrap;
+}
+body #s-lg-guide-tabs .nav-pills > .dropdown:hover > .dropdown-menu:not(.show) {
   display: none;
 }
+body #s-lg-guide-tabs .nav-pills .s-lg-subtab-ul.dropdown-menu {
+  position: static !important;
+  order: 2;
+  flex: 0 0 calc(100% - 1rem);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+  font-size: inherit;
+  transform: none !important;
+}
+body #s-lg-guide-tabs .nav-pills .s-lg-subtab-ul.dropdown-menu.show {
+  display: flex;
+  flex-direction: column;
+  gap: .125rem;
+}
+body #s-lg-guide-tabs .nav-pills .s-lg-subtab-ul.dropdown-menu > li > a {
+  padding: .375rem .75rem;
+  border-radius: var(--bs-border-radius-sm);
+  color: var(--a-link-color);
+  text-decoration: none;
+}
+body #s-lg-guide-tabs .nav-pills .s-lg-subtab-ul.dropdown-menu > li > a:hover {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-link-hover-color);
+}
+body #s-lg-guide-tabs .nav-pills > .dropdown > .dropdown-toggle.show::after {
+  transform: rotate(180deg);
+}
+
+/* Side nav: box links */
+body #s-lg-guide-tabs .s-lg-boxnav {
+  margin: 0 0 .25rem 1.5rem;
+  border-left: 1px solid var(--bs-border-color);
+}
+body #s-lg-guide-tabs .s-lg-boxnav .list-group-item {
+  padding: .2rem .75rem;
+  border: 0;
+  background: none;
+  font-size: .9rem;
+}
+
+/* Top tabs */
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs {
+  margin-bottom: 1.5rem;
+  border-bottom: 0;
+  font-size: .875rem;
+}
+body #s-lg-guide-tabs .nav-tabs {
+  margin-top: 0;
+  padding: .375rem 0;
+  border-top: var(--bs-border-width) solid var(--bs-border-color);
+  border-bottom: var(--bs-border-width) solid var(--bs-border-color);
+}
+body :is(#s-lg-guide-tabs, .s-lib-jqtabs) .nav-tabs > li {
+  display: flex;
+}
+
+/* Top tabs and side nav: pages with subpages */
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > li > a.s-lg-tab-top-link,
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > li > a.s-lg-tab-top-link:hover {
+  flex: 1 1 auto;
+  width: auto;
+  float: none;
+  padding: .375rem .25rem .375rem .75rem;
+  border-radius: var(--bs-border-radius-sm) 0 0 var(--bs-border-radius-sm);
+  font-weight: 400;
+}
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > li > a.dropdown-toggle,
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > li > a.dropdown-toggle:hover {
+  order: 1;
+  float: none;
+  padding: .375rem .5rem .375rem .25rem;
+  border: 0;
+  border-radius: 0 var(--bs-border-radius-sm) var(--bs-border-radius-sm) 0;
+}
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > li:not(.active) > :is(a.s-lg-tab-top-link, a.dropdown-toggle):hover {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-link-hover-color);
+}
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > .active > a.dropdown-toggle,
+body #s-lg-guide-tabs :is(.nav-tabs, .nav-pills) > .active > a.dropdown-toggle:hover {
+  background: var(--bs-primary);
+  color: #fff;
+}
+
+/* Subpage dropdowns */
 #s-lg-tabs-container .dropdown-item.active {
   background-color: var(--bs-primary);
 }
-/* No highlight while clicking a subpage; current page stays highlighted */
 #s-lg-tabs-container .dropdown-item:active:not(.active) {
   color: var(--bs-dropdown-link-hover-color);
   background-color: var(--bs-dropdown-link-hover-bg);
@@ -402,28 +401,21 @@ body #s-lg-guide-tabs .nav-tabs > .active > .s-lg-subtab-ul > .active > a {
   background: none;
   color: #fff;
 }
-/* Tabbed box panel */
+
+/* Tabbed box content */
 body .s-lib-jqtabs div.tab-content {
   padding: 0;
   border: 0;
 }
 
-/* Tab dropdown carets */
-span.caret {
-  border: 0;
-}
-
 /* Boxes */
-
 body .s-lib-box {
   border: 0;
   border-radius: 0;
   box-shadow: none;
   background: none;
 }
-
-body .s-lib-box .s-lib-box-title,
-body .s-lib-box-std .s-lib-box-title {
+body .s-lib-box .s-lib-box-title {
   margin-bottom: .75rem;
   padding: 0 0 .4rem;
   border: 0;
@@ -441,31 +433,66 @@ body .s-lib-box .s-lib-box-title button {
   font-size: inherit;
   font-weight: inherit;
 }
-
 body .s-lib-box .s-lib-box-content {
   padding-left: 0;
   padding-right: 0;
 }
 
-/* Neutralize pasted inline styles in guide content */
+/* Inline styles in box content */
 .s-lib-box-content [style*="font-family"] { font-family: inherit !important; }
 .s-lib-box-content [style*="font-size"]   { font-size: inherit !important; }
 .s-lib-box-content [style*="line-height"] { line-height: inherit !important; }
 .s-lib-box-content a[style*="color"]      { color: var(--a-link-color) !important; }
 
-/* Alerts added as inline spans: display as blocks so they don't overlap when wrapping */
+/* Inline alerts */
 .s-lib-box-content span.alert {
   display: block;
+}
+
+/* Slideshows */
+.s-lib-box-content > [id^="s-lib-cpane-"] {
+  margin: 0;
+  padding: 1rem 2.5rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  background: var(--bs-tertiary-bg);
+}
+.s-lib-box-content > [id^="s-lib-cpane-"] .slick-prev {
+  left: .5rem;
+}
+.s-lib-box-content > [id^="s-lib-cpane-"] .slick-next {
+  right: .5rem;
+}
+.s-lib-box-content > [id^="s-lib-cpane-"] .s-lib-cpane-caption {
+  text-align: center;
+}
+.s-lib-box-content > [id^="s-lib-cpane-"] .s-lib-cpane-caption h3 {
+  margin: .75rem 0 0;
+  font-size: 1rem;
+}
+
+/* Tables with border attribute */
+.s-lib-box-content table[border] {
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  border-collapse: collapse;
+}
+.s-lib-box-content table[border] > * > tr > :is(td, th) {
+  padding: .5rem .75rem;
+  border: var(--bs-border-width) solid var(--bs-border-color);
+  vertical-align: top;
+}
+.s-lib-box-content table[border] > * > tr > :is(td, th) > :last-child {
+  margin-bottom: 0;
 }
 
 /* Side column box headings */
 :is(#s-lg-tabs-container, #s-lg-side-nav-content) .s-lg-tabs-side .s-lib-box .s-lib-box-title {
   border-bottom: 0;
-  color: rgba(33, 37, 41, .5);
+  color: rgba(var(--bs-body-color-rgb), .5);
   text-transform: uppercase;
 }
 
-/* Body text size */
+/* Body text */
 .s-lib-box-content span,
 .s-lib-box-content p,
 .s-lib-footer,
@@ -474,25 +501,20 @@ body .s-lib-box .s-lib-box-content {
   font-size: clamp(16px, 1rem, 100%) !important;
 }
 
-/* Librarian and library boxes */
-
-/* Library name */
+/* Library box */
 #divLocation h2.card-title {
   font-size: 1.19rem;
 }
 
+/* Librarian box */
 .s-lib-profile-email a.label {
   color: #fff;
   font-size: 1rem;
 }
-
-/* Librarian: left-align */
 #divPerson div[style*="text-align"],
 #divPerson .text-center {
   text-align: left !important;
 }
-
-/* Meet with me button */
 #divPerson a.btn {
   padding: .25rem .75rem !important;
   border: var(--bs-border-width) solid var(--bs-primary) !important;
